@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rincón de Buenas Vibras — ¡Ánimo!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true">☀️</span>
+        <span class="brand-text">Rincón de Ánimo</span>
+      </div>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#animo">Ánimo</a>
+        <a href="#frasco">Frasco</a>
+        <a href="#cupones">Cupones</a>
+        <a href="#calma">Calma</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="btn-sound-toggle" class="btn-icon" type="button" aria-label="Alternar sonido" title="Sonido activado">
+          🔊
+        </button>
+        <button id="btn-open-customize" class="btn btn-outline btn-sm" type="button">
+          Personalizar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero -->
+    <section class="hero card" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <span class="pill-badge">💛 Hecho con mucho cariño</span>
+        <h1 id="hero-title">¡Hola, <span id="recipient-name">persona especial</span>!</h1>
+        <p class="hero-subtitle">
+          Hoy solo toca descansar, consentirte y recordar que tienes a alguien pensando en ti en cada ratito.
+        </p>
+        <div class="hero-actions">
+          <button id="btn-send-hug" class="btn btn-primary" type="button">
+            🤗 Enviar un abrazo virtual
+          </button>
+          <div class="hug-counter" aria-live="polite">
+            <span class="hug-count-num" id="hug-count">0</span>
+            <span class="hug-count-label">abrazos recibidos</span>
+          </div>
+        </div>
+        <p class="hero-signature">Con cariño, <strong id="sender-name">quien te quiere mucho</strong></p>
+      </div>
+      <div class="hero-media">
+        <img
+          src="assets/hero-te.jpg"
+          alt="Ilustración cálida de una taza de té sonriente con cobija y sol"
+          class="hero-img"
+        />
+      </div>
+    </section>
+
+    <!-- Termómetro de Ánimo -->
+    <section id="animo" class="section card" aria-labelledby="mood-title">
+      <div class="section-header">
+        <div>
+          <h2 id="mood-title">¿Cómo te sientes en este momento?</h2>
+          <p class="section-desc">Elige una opción y recibe un mimo pensado para ti.</p>
+        </div>
+      </div>
+      <div class="mood-grid" role="group" aria-label="Opciones de estado de ánimo">
+        <button class="mood-btn" type="button" data-mood="cansado">😴 Cansad@</button>
+        <button class="mood-btn" type="button" data-mood="frio">🧣 Con frío</button>
+        <button class="mood-btn" type="button" data-mood="aburrido">🥱 Aburrid@</button>
+        <button class="mood-btn" type="button" data-mood="triste">🌧️ Un poco triste</button>
+        <button class="mood-btn" type="button" data-mood="mejorando">🌱 Mejorando</button>
+      </div>
+      <div id="mood-response" class="mood-response" aria-live="polite">
+        <div class="mood-response-icon" id="mood-icon">✨</div>
+        <div>
+          <h3 id="mood-headline">Elige cómo te sientes arriba</h3>
+          <p id="mood-message">Cada día que descansas es un pasito más cerca de sentirte al 100%.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frasco de Buenas Vibras -->
+    <section id="frasco" class="section card" aria-labelledby="jar-title">
+      <div class="section-header">
+        <div>
+          <h2 id="jar-title">Frasco de Buenas Vibras</h2>
+          <p class="section-desc">Saca una nota sorpresa cuando necesites una sonrisa rápida.</p>
+        </div>
+        <span class="counter-pill" id="note-progress">1 / 10</span>
+      </div>
+
+      <div class="jar-box">
+        <div class="note-card" id="note-card">
+          <p class="note-quote" id="note-text">
+            "No tienes que hacer nada productivo hoy. Tu único trabajo es descansar y dejarte cuidar."
+          </p>
+        </div>
+        <div class="jar-controls">
+          <button id="btn-next-note" class="btn btn-secondary" type="button">
+            ✨ Sacar otra nota
+          </button>
+        </div>
+      </div>
+
+      <form id="note-form" class="note-form">
+        <label for="custom-note-input" class="sr-only">Agregar una nota positiva</label>
+        <input
+          id="custom-note-input"
+          type="text"
+          maxlength="140"
+          placeholder="Escribe aquí otra frase bonita para guardar en el frasco..."
+          required
+        />
+        <button class="btn btn-outline" type="submit">Guardar nota</button>
+      </form>
+    </section>
+
+    <!-- Cupones de Cuidados -->
+    <section id="cupones" class="section card" aria-labelledby="coupons-title">
+      <div class="section-header">
+        <div>
+          <h2 id="coupons-title">Cupones de Cuidados</h2>
+          <p class="section-desc">Válidos en cualquier momento. Toca uno para canjearlo.</p>
+        </div>
+        <div class="coupons-meta">
+          <span class="counter-pill" id="coupons-count">0 / 4 canjeados</span>
+          <button id="btn-reset-coupons" class="btn-link" type="button">Reiniciar</button>
+        </div>
+      </div>
+      <div id="coupons-grid" class="coupons-grid"></div>
+    </section>
+
+    <!-- Rincón de Calma y Juego -->
+    <section id="calma" class="section card" aria-labelledby="calm-title">
+      <div class="section-header">
+        <div>
+          <h2 id="calm-title">Rincón de Calma y Distracción</h2>
+          <p class="section-desc">Respira profundo un minuto o revienta burbujas de energía.</p>
+        </div>
+        <div class="tab-group" role="tablist" aria-label="Actividades de calma">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="breathe">
+            🌬️ Respirar
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="bubbles">
+            🫧 Burbujas
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Respiración -->
+      <div id="panel-breathe" class="tab-panel active">
+        <div class="breathe-stage">
+          <div id="breathe-circle" class="breathe-circle">
+            <span id="breathe-phase">Listo</span>
+            <span id="breathe-timer" class="breathe-timer">4s</span>
+          </div>
+          <p class="breathe-hint">Ciclo suave 4-4-4: inhala, sostén y exhala despacio.</p>
+          <button id="btn-toggle-breathe" class="btn btn-primary" type="button">
+            Iniciar respiración
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Burbujas -->
+      <div id="panel-bubbles" class="tab-panel" hidden>
+        <div class="bubbles-toolbar">
+          <span>Burbujas reventadas: <strong id="bubble-score">0</strong></span>
+          <button id="btn-spawn-bubbles" class="btn btn-outline btn-sm" type="button">
+            Más burbujas
+          </button>
+        </div>
+        <div id="bubble-arena" class="bubble-arena" aria-label="Área de burbujas interactivas"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Hecho con ❤️ para alegrarte el día · Recupérate pronto</p>
+  </footer>
+
+  <!-- Modal de Personalización -->
+  <div id="customize-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Personalizar página</h3>
+        <button id="btn-close-modal" class="btn-icon" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="customize-form" class="modal-form">
+        <label class="field">
+          <span>¿Para quién es esta página?</span>
+          <input id="input-recipient" type="text" maxlength="40" placeholder="Ej. Sofi, Mamá, Carlos..." required />
+        </label>
+        <label class="field">
+          <span>¿Quién la envía?</span>
+          <input id="input-sender" type="text" maxlength="40" placeholder="Ej. Tu mejor amigo, Tu familia..." required />
+        </label>
+        <div class="modal-actions">
+          <button id="btn-cancel-modal" class="btn btn-outline" type="button">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
